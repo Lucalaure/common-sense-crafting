@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "commonsensecrafting",
+	"version": "${version}",
+	"name": "Common Sense Crafting",
+	"description": "Adds the recipes vanilla is missing: block conversions generated from every loaded recipe (modded blocks too), backports from later versions, recipes for uncraftable and useless items, and bottle o' enchanting and enchanted golden apples at the enchanting table. Every recipe can be turned off.",
+	"authors": ["Lucalaure"],
+	"contact": {
+		"homepage": "https://github.com/Lucalaure/common-sense-crafting",
+		"sources": "https://github.com/Lucalaure/common-sense-crafting",
+		"issues": "https://github.com/Lucalaure/common-sense-crafting/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.lucalaure.commonsensecrafting.CommonSenseCrafting"],
+		"client": ["com.lucalaure.commonsensecrafting.client.CommonSenseCraftingClient"],
+		"fabric-datagen": ["com.lucalaure.commonsensecrafting.datagen.CommonSenseCraftingDataGen"],
+		"emi": ["com.lucalaure.commonsensecrafting.client.compat.EmiCompat"],
+		"jei_mod_plugin": ["com.lucalaure.commonsensecrafting.client.compat.JeiCompat"],
+		"modmenu": ["com.lucalaure.commonsensecrafting.client.compat.ModMenuCompat"]
+	},
+	"mixins": [
+		"commonsensecrafting.mixins.json",
+		{"config": "commonsensecrafting.client.mixins.json", "environment": "client"}
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"cloth-config": "*",
+		"modmenu": "*",
+		"emi": "*",
+		"jei": "*"
+	}
+}

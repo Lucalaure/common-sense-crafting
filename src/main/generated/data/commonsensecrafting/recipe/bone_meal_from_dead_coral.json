@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "commonsensecrafting:config",
+      "key": "useless.dead_coral_to_bone_meal"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:dead_tube_coral"
+      },
+      {
+        "item": "minecraft:dead_brain_coral"
+      },
+      {
+        "item": "minecraft:dead_bubble_coral"
+      },
+      {
+        "item": "minecraft:dead_fire_coral"
+      },
+      {
+        "item": "minecraft:dead_horn_coral"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:bone_meal"
+  }
+}

@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.lucalaure.commonsensecrafting.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"EnchantmentMenuMixin",
+		"InventoryChangeTriggerMixin",
+		"RecipeManagerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

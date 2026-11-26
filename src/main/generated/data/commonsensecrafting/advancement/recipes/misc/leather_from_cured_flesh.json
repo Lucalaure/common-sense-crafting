@@ -1,0 +1,38 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "commonsensecrafting:config",
+      "key": "useless.cured_flesh_to_leather"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cured_flesh": {
+      "conditions": {
+        "items": [
+          {
+            "items": "commonsensecrafting:cured_flesh"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "commonsensecrafting:leather_from_cured_flesh"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cured_flesh"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "commonsensecrafting:leather_from_cured_flesh"
+    ]
+  }
+}

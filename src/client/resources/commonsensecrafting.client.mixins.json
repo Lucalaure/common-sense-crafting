@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.lucalaure.commonsensecrafting.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"EnchantmentScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

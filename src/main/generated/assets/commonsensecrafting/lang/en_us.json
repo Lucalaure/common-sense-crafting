@@ -1,0 +1,11 @@
+{
+  "container.commonsensecrafting.bookshelves": "Needs %s bookshelves (found %s)",
+  "container.commonsensecrafting.enchant_apple": "Enchant apple",
+  "container.commonsensecrafting.fill_bottle": "Fill with experience",
+  "container.commonsensecrafting.xp_points": "%s Experience Points",
+  "emi.category.commonsensecrafting.enchanting_table": "Enchanting Table",
+  "gui.commonsensecrafting.bookshelves_needed": "Needs %s bookshelves",
+  "gui.commonsensecrafting.enchanting_table": "Enchanting Table",
+  "item.commonsensecrafting.cured_flesh": "Cured Flesh",
+  "tag.item.commonsensecrafting.metal_nuggets": "Metal Nuggets"
+}
