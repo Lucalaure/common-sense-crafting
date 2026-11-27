@@ -83,6 +83,7 @@ final class ClothConfigScreen {
 				.setSaveConsumer(v -> en.bottle_xp_cost = v).build());
 		table.addEntry(e.startIntField(Component.literal("Bottle cost (lapis)"), en.bottle_lapis_cost)
 				.setDefaultValue(de.bottle_lapis_cost).setMin(0).setMax(64).setSaveConsumer(v -> en.bottle_lapis_cost = v).build());
+		toggle(table, e, "Bottle: sneak + right-click the table", en.bottle_sneak_use_enabled, de.bottle_sneak_use_enabled, v -> en.bottle_sneak_use_enabled = v);
 		toggle(table, e, "Golden apple -> enchanted golden apple", en.apple_enabled, de.apple_enabled, v -> en.apple_enabled = v);
 		table.addEntry(e.startIntField(Component.literal("Apple cost (levels)"), en.apple_level_cost)
 				.setDefaultValue(de.apple_level_cost).setMin(0).setMax(10000).setSaveConsumer(v -> en.apple_level_cost = v).build());
@@ -90,6 +91,7 @@ final class ClothConfigScreen {
 				.setDefaultValue(de.apple_lapis_cost).setMin(0).setMax(64).setSaveConsumer(v -> en.apple_lapis_cost = v).build());
 		table.addEntry(e.startIntSlider(Component.literal("Apple: bookshelves needed"), en.apple_bookshelves, 0, 15)
 				.setDefaultValue(de.apple_bookshelves).setSaveConsumer(v -> en.apple_bookshelves = v).build());
+		toggle(table, e, "Apple: sneak + right-click the table", en.apple_sneak_use_enabled, de.apple_sneak_use_enabled, v -> en.apple_sneak_use_enabled = v);
 
 		return builder.build();
 	}

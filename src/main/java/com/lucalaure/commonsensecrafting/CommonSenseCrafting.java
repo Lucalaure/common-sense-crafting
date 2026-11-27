@@ -3,6 +3,7 @@ package com.lucalaure.commonsensecrafting;
 import com.lucalaure.commonsensecrafting.config.ConfigCondition;
 import com.lucalaure.commonsensecrafting.config.ConfigManager;
 import com.lucalaure.commonsensecrafting.config.RecipeKeys;
+import com.lucalaure.commonsensecrafting.enchanting.TableShortcut;
 import com.lucalaure.commonsensecrafting.recipe.RecipeUnlocks;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -25,6 +26,7 @@ public class CommonSenseCrafting implements ModInitializer {
 		RecipeKeys.registerDefaults();
 		ConfigManager.load();
 		ConfigCondition.register();
+		TableShortcut.register();
 
 		// Re-read the config before /reload so toggles apply without a restart.
 		ServerLifecycleEvents.START_DATA_PACK_RELOAD.register((server, resourceManager) -> ConfigManager.load());

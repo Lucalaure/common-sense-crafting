@@ -143,8 +143,8 @@ Put one of these in the enchanting table's item slot. Instead of the three encha
 
 | Item in slot | Option | Default cost | Config keys (`enchanting.`) |
 |---|---|---|---|
-| Glass bottle | **Fill with experience** → bottle o' enchanting | 1 lapis + **11 experience points**. Bookshelves don't matter | `bottle_enabled`, `bottle_xp_cost`, `bottle_lapis_cost` |
-| Golden apple | **Enchant apple** → enchanted golden apple | 3 lapis + **30 levels**, and needs **15 bookshelves** | `apple_enabled`, `apple_level_cost`, `apple_lapis_cost`, `apple_bookshelves` |
+| Glass bottle | **Fill with experience** → bottle o' enchanting | 1 lapis + **11 experience points**. Bookshelves don't matter | `bottle_enabled`, `bottle_xp_cost`, `bottle_lapis_cost`, `bottle_sneak_use_enabled` |
+| Golden apple | **Enchant apple** → enchanted golden apple | 3 lapis + **30 levels**, and needs **15 bookshelves** | `apple_enabled`, `apple_level_cost`, `apple_lapis_cost`, `apple_bookshelves`, `apple_sneak_use_enabled` |
 
 - **One click converts one item.** The item slot only holds one item, as in vanilla.
 - The option is greyed out when you're short on lapis, XP or bookshelves, and its tooltip says what's missing.
@@ -152,6 +152,7 @@ Put one of these in the enchanting table's item slot. Instead of the three encha
 - **The bottle cost can't go below 11 points.** A thrown bottle o' enchanting drops 3–11 XP, so anything cheaper would be an infinite XP loop.
 - The server checks everything again on every click, so it can't be exploited through desync or shift-clicking.
 - With EMI or JEI installed, both options appear on an "Enchanting Table" recipe page.
+- **Sneak + right-click shortcut.** Hold a glass bottle or golden apple, sneak and right-click an enchanting table to convert one without opening the table. It costs the same and needs the same bookshelves, but the lapis comes from your inventory. If something is missing, the action bar says what. It also works when another mod replaces the enchanting table screen. Turn it off with `bottle_sneak_use_enabled` / `apple_sneak_use_enabled`.
 
 ## Compatibility
 

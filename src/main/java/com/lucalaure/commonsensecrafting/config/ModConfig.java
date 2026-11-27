@@ -39,6 +39,8 @@ public class ModConfig {
 		/** Experience POINTS per bottle. Values below 11 are raised to 11. */
 		public int bottle_xp_cost = MIN_BOTTLE_XP_COST;
 		public int bottle_lapis_cost = 1;
+		/** Also allow sneak + right-clicking a table with a glass bottle (same costs, lapis from the inventory). */
+		public boolean bottle_sneak_use_enabled = true;
 
 		/** Golden apple -> enchanted golden apple. */
 		public boolean apple_enabled = true;
@@ -47,6 +49,8 @@ public class ModConfig {
 		public int apple_lapis_cost = 3;
 		/** Bookshelves needed around the table (0-15). */
 		public int apple_bookshelves = 15;
+		/** Also allow sneak + right-clicking a table with a golden apple (same costs, lapis from the inventory). */
+		public boolean apple_sneak_use_enabled = true;
 
 		public int bottleXpCost() { return Math.max(MIN_BOTTLE_XP_COST, bottle_xp_cost); }
 		public int bottleLapisCost() { return clamp(bottle_lapis_cost, 0, 64); }

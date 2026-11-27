@@ -7,6 +7,10 @@
   "gui.commonsensecrafting.bookshelves_needed": "Needs %s bookshelves",
   "gui.commonsensecrafting.enchanting_table": "Enchanting Table",
   "item.commonsensecrafting.cured_flesh": "Cured Flesh",
+  "message.commonsensecrafting.needs_lapis": "Needs %s lapis lazuli in your inventory",
+  "message.commonsensecrafting.needs_levels": "Needs %s levels",
+  "message.commonsensecrafting.needs_points": "Needs %s experience points",
+  "message.commonsensecrafting.shortcut_disabled": "This shortcut is turned off",
   "tag.item.commonsensecrafting.metal_nuggets": "Metal Nuggets",
   "tooltip.commonsensecrafting.metal_salvage": "Smelts into %s × %s"
 }
