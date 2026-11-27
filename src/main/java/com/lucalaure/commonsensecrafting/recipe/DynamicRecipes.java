@@ -94,6 +94,8 @@ public final class DynamicRecipes {
 		}
 
 		Map<ResourceLocation, JsonElement> run() {
+			Map<String, MetalSalvage.Entry> salvage = MetalSalvage.entries(cfg, true);
+			if (!salvage.isEmpty()) stripFlatSalvage(salvage);
 			scan();
 			slabCandidates.forEach((r, c) -> slabs.put(r, baseBlock(r, c, "_slab")));
 			stairCandidates.forEach((r, c) -> stairs.put(r, baseBlock(r, c, "_stairs")));
@@ -108,6 +110,7 @@ public final class DynamicRecipes {
 			if (cfg.blasting_raw_metal_blocks || cfg.smelting_raw_metal_blocks) rawMetalBlocks();
 			if (cfg.extra_blasting) extraBlasting();
 			if (cfg.stone_crafting_materials) stoneCraftingMaterials();
+			metalSalvage(salvage);
 
 			RecipeUnlocks.setTriggers(triggers);
 			int total = counts.values().stream().mapToInt(Integer::intValue).sum();
@@ -378,18 +381,91 @@ public final class DynamicRecipes {
 			return o;
 		}
 
+		/**
+		 * Takes the listed items out of existing smelting/blasting recipes that turn them into the same
+		 * nugget (vanilla's flat "any iron tool -> 1 nugget"), so the scaled salvage recipes replace them.
+		 * Recipes that list items through a tag are left alone; the item then keeps that recipe.
+		 */
+		private void stripFlatSalvage(Map<String, MetalSalvage.Entry> salvage) {
+			int stripped = 0;
+			for (Map.Entry<ResourceLocation, JsonElement> e : List.copyOf(input.entrySet())) {
+				if (!e.getValue().isJsonObject()) continue;
+				JsonObject r = e.getValue().getAsJsonObject();
+				String type = RecipeJson.type(r);
+				if (!type.equals("minecraft:smelting") && !type.equals("minecraft:blasting")) continue;
+				String result = RecipeJson.resultId(r);
+				JsonElement ing = r.get("ingredient");
+				if (result == null || ing == null) continue;
+
+				List<JsonElement> parts = new ArrayList<>();
+				if (ing.isJsonArray()) ing.getAsJsonArray().forEach(parts::add);
+				else parts.add(ing);
+				JsonArray kept = new JsonArray();
+				boolean removed = false;
+				for (JsonElement part : parts) {
+					String item = plainItem(part);
+					MetalSalvage.Entry entry = item == null ? null : salvage.get(item);
+					if (entry != null && entry.nugget().equals(result)) { removed = true; stripped++; }
+					else kept.add(part);
+				}
+				if (!removed) continue;
+				if (kept.isEmpty()) {
+					input.remove(e.getKey());
+					out.remove(e.getKey());
+				} else {
+					JsonObject copy = r.deepCopy();
+					copy.add("ingredient", kept.size() == 1 ? kept.get(0) : kept);
+					input.put(e.getKey(), copy);
+					out.put(e.getKey(), copy);
+				}
+			}
+			CommonSenseCrafting.LOGGER.debug("Metal salvage replaced {} flat nugget smelting entries", stripped);
+		}
+
+		/** An ingredient that is exactly one item ({"item": ...} or a bare ID), else null. */
+		private static String plainItem(JsonElement part) {
+			if (part.isJsonPrimitive()) return RecipeJson.normalise(part.getAsString());
+			if (part.isJsonObject() && part.getAsJsonObject().size() == 1 && part.getAsJsonObject().has("item"))
+				return RecipeJson.normalise(part.getAsJsonObject().get("item").getAsString());
+			return null;
+		}
+
+		/** Smelting (200 ticks) and blasting (100 ticks) for each listed item, unless something else already cooks it. */
+		private void metalSalvage(Map<String, MetalSalvage.Entry> salvage) {
+			Map<ResourceLocation, Integer> fullCounts = new HashMap<>();
+			for (MetalSalvage.Entry entry : salvage.values()) {
+				JsonObject ing = RecipeJson.item(entry.item());
+				if (!smeltingInputs.contains(entry.item())) {
+					ResourceLocation id = emitId("metal_salvage_smelting", entry.item(),
+							RecipeJson.cooking("minecraft:smelting", "misc", ing, entry.nugget(), 0.1f, 200), List.of(entry.item()));
+					if (id != null) { smeltingInputs.add(entry.item()); fullCounts.put(id, entry.fullCount()); }
+				}
+				if (!blastingInputs.contains(entry.item())) {
+					ResourceLocation id = emitId("metal_salvage_blasting", entry.item(),
+							RecipeJson.cooking("minecraft:blasting", "misc", ing, entry.nugget(), 0.1f, 100), List.of(entry.item()));
+					if (id != null) { blastingInputs.add(entry.item()); fullCounts.put(id, entry.fullCount()); }
+				}
+			}
+			MetalSalvage.setRecipeCounts(fullCounts);
+		}
+
 		// ---- helpers ---------------------------------------------------------------------
 
 		/** Adds a generated recipe with ID {@code commonsensecrafting:generated/<kind>/<ns>/<path>}. */
 		private boolean emit(String kind, String keyItem, JsonObject recipe, Collection<String> triggerItems) {
+			return emitId(kind, keyItem, recipe, triggerItems) != null;
+		}
+
+		/** Like {@link #emit}, returning the new recipe's ID, or null if it wasn't added. */
+		private ResourceLocation emitId(String kind, String keyItem, JsonObject recipe, Collection<String> triggerItems) {
 			ResourceLocation key = ResourceLocation.parse(keyItem);
 			ResourceLocation id = CommonSenseCrafting.id("generated/" + kind + "/" + key.getNamespace() + "/" + key.getPath());
-			if (out.containsKey(id)) return false;
-			if (ConfigManager.isGeneratedDisabled(id.toString())) { disabled++; return false; }
+			if (out.containsKey(id)) return null;
+			if (ConfigManager.isGeneratedDisabled(id.toString())) { disabled++; return null; }
 			out.put(id, recipe);
 			for (String item : triggerItems) triggers.computeIfAbsent(item, k -> new ArrayList<>()).add(id);
 			counts.merge(kind, 1, Integer::sum);
-			return true;
+			return id;
 		}
 
 		private void clash(String kind, String item) {

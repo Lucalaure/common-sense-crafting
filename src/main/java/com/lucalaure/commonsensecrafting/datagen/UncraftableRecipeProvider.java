@@ -35,15 +35,21 @@ public class UncraftableRecipeProvider extends FabricRecipeProvider {
 		horseArmor(exporter, Items.GOLDEN_HORSE_ARMOR, Items.GOLD_INGOT);
 		horseArmor(exporter, Items.DIAMOND_HORSE_ARMOR, Items.DIAMOND);
 
-		// Chainmail: chains in the normal armour shapes.
-		shaped(RecipeCategory.COMBAT, Items.CHAINMAIL_HELMET, 1, Items.CHAIN, "###", "# #")
-				.define('#', Items.CHAIN).save(when(exporter, Items.CHAINMAIL_HELMET), id(Items.CHAINMAIL_HELMET));
-		shaped(RecipeCategory.COMBAT, Items.CHAINMAIL_CHESTPLATE, 1, Items.CHAIN, "# #", "###", "###")
-				.define('#', Items.CHAIN).save(when(exporter, Items.CHAINMAIL_CHESTPLATE), id(Items.CHAINMAIL_CHESTPLATE));
-		shaped(RecipeCategory.COMBAT, Items.CHAINMAIL_LEGGINGS, 1, Items.CHAIN, "###", "# #", "# #")
-				.define('#', Items.CHAIN).save(when(exporter, Items.CHAINMAIL_LEGGINGS), id(Items.CHAINMAIL_LEGGINGS));
-		shaped(RecipeCategory.COMBAT, Items.CHAINMAIL_BOOTS, 1, Items.CHAIN, "# #", "# #")
-				.define('#', Items.CHAIN).save(when(exporter, Items.CHAINMAIL_BOOTS), id(Items.CHAINMAIL_BOOTS));
+		// Chainmail: the armour shapes in chains and iron nuggets. Chainmail is weaker than iron (12 armour
+		// points a set against 15), so it must also be cheaper: a set is 164 nuggets of iron, 76% of iron's 216.
+		// (All-chain shapes would cost 264, more than iron.) One chain = 1 ingot + 2 nuggets = 11 nuggets.
+		shaped(RecipeCategory.COMBAT, Items.CHAINMAIL_HELMET, 1, Items.CHAIN, "NCN", "C C")       // 3 chains + 2 nuggets = 35
+				.define('C', Items.CHAIN).define('N', Items.IRON_NUGGET)
+				.save(when(exporter, Items.CHAINMAIL_HELMET), id(Items.CHAINMAIL_HELMET));
+		shaped(RecipeCategory.COMBAT, Items.CHAINMAIL_CHESTPLATE, 1, Items.CHAIN, "C C", "NCN", "CNC") // 5 chains + 3 nuggets = 58
+				.define('C', Items.CHAIN).define('N', Items.IRON_NUGGET)
+				.save(when(exporter, Items.CHAINMAIL_CHESTPLATE), id(Items.CHAINMAIL_CHESTPLATE));
+		shaped(RecipeCategory.COMBAT, Items.CHAINMAIL_LEGGINGS, 1, Items.CHAIN, "CNC", "N N", "C C")  // 4 chains + 3 nuggets = 47
+				.define('C', Items.CHAIN).define('N', Items.IRON_NUGGET)
+				.save(when(exporter, Items.CHAINMAIL_LEGGINGS), id(Items.CHAINMAIL_LEGGINGS));
+		shaped(RecipeCategory.COMBAT, Items.CHAINMAIL_BOOTS, 1, Items.CHAIN, "C C", "N N")         // 2 chains + 2 nuggets = 24
+				.define('C', Items.CHAIN).define('N', Items.IRON_NUGGET)
+				.save(when(exporter, Items.CHAINMAIL_BOOTS), id(Items.CHAINMAIL_BOOTS));
 
 		// Trident: prismarine shard prongs on an iron shaft.
 		shaped(RecipeCategory.COMBAT, Items.TRIDENT, 1, Items.PRISMARINE_SHARD, "SSS", " I ", " I ")
@@ -55,15 +61,15 @@ public class UncraftableRecipeProvider extends FabricRecipeProvider {
 				.define('S', Items.STICK).define('W', ItemTags.WALLS).define('G', Items.GOLD_INGOT)
 				.save(when(exporter, Items.BELL), id(Items.BELL));
 
-		// Totem: emerald eyes, nether star heart, gold ingot body.
-		shaped(RecipeCategory.COMBAT, Items.TOTEM_OF_UNDYING, 1, Items.NETHER_STAR, "EGE", "GNG", "GGG")
-				.define('E', Items.EMERALD).define('G', Items.GOLD_INGOT).define('N', Items.NETHER_STAR)
+		// Totem: emerald eyes, echo shard heart, gold ingot body. Gold and emeralds are farmable, so the echo
+		// shard (ancient cities only, not renewable) is the real cost. A nether star made the recipe pointless.
+		shaped(RecipeCategory.COMBAT, Items.TOTEM_OF_UNDYING, 1, Items.ECHO_SHARD, "EGE", "GSG", "GGG")
+				.define('E', Items.EMERALD).define('G', Items.GOLD_INGOT).define('S', Items.ECHO_SHARD)
 				.save(when(exporter, Items.TOTEM_OF_UNDYING), id(Items.TOTEM_OF_UNDYING));
 
 		// Enchanted golden apple: no crafting recipe; made at the enchanting table (Phase 5).
 
 		shapeless(exporter, RecipeCategory.MISC, Items.GLOW_INK_SAC, 1, Items.INK_SAC, Items.GLOWSTONE_DUST);
-		shapeless(exporter, RecipeCategory.BUILDING_BLOCKS, Items.CRYING_OBSIDIAN, 1, Items.OBSIDIAN, Items.GHAST_TEAR);
 
 		shaped(RecipeCategory.DECORATIONS, Items.COBWEB, 1, Items.STRING, "S S", " S ", "S S")
 				.define('S', Items.STRING).save(when(exporter, Items.COBWEB), id(Items.COBWEB));

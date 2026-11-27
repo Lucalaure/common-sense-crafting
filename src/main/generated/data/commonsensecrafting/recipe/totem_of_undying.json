@@ -14,13 +14,13 @@
     "G": {
       "item": "minecraft:gold_ingot"
     },
-    "N": {
-      "item": "minecraft:nether_star"
+    "S": {
+      "item": "minecraft:echo_shard"
     }
   },
   "pattern": [
     "EGE",
-    "GNG",
+    "GSG",
     "GGG"
   ],
   "result": {

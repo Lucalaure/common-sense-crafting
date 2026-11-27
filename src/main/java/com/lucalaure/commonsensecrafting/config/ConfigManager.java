@@ -74,6 +74,11 @@ public final class ConfigManager {
 					ModConfig.Enchanting.MIN_BOTTLE_XP_COST, ModConfig.Enchanting.MIN_BOTTLE_XP_COST);
 			cfg.enchanting.bottle_xp_cost = ModConfig.Enchanting.MIN_BOTTLE_XP_COST;
 		}
+		if (cfg.dynamic.raw_metal_blocks_blasting_time == ModConfig.Dynamic.OLD_RAW_BLOCK_TIME) {
+			CommonSenseCrafting.LOGGER.info("dynamic.raw_metal_blocks_blasting_time was the old default 600; using 900 so a raw block "
+					+ "isn't faster than its 9 raw items");
+			cfg.dynamic.raw_metal_blocks_blasting_time = 900;
+		}
 		if (cfg.disabled_generated == null) cfg.disabled_generated = new java.util.ArrayList<>();
 		Map<String, Boolean> merged = new TreeMap<>();
 		DEFAULTS.forEach(merged::put);

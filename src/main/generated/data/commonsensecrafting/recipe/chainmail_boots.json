@@ -8,13 +8,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "#": {
+    "C": {
       "item": "minecraft:chain"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
     }
   },
   "pattern": [
-    "# #",
-    "# #"
+    "C C",
+    "N N"
   ],
   "result": {
     "count": 1,

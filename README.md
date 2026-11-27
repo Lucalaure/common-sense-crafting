@@ -43,7 +43,7 @@ These are built at load time from the recipes that are actually loaded, the appr
 
 - A recipe is skipped if its crafting grid or furnace input is already used by another recipe.
 - They're rebuilt on every `/reload`.
-- With vanilla alone this makes **191 recipes**. The full list is in [docs/phase1-generated-recipes.md](docs/phase1-generated-recipes.md).
+- With vanilla alone this makes **241 recipes**. The full list is in [docs/phase1-generated-recipes.md](docs/phase1-generated-recipes.md).
 - Each one gets a recipe ID like `commonsensecrafting:generated/<kind>/<namespace>/<item>`, which you can put in `disabled_generated`.
 - Each one unlocks in the recipe book when you pick up one of its ingredients.
 
@@ -53,12 +53,34 @@ These are built at load time from the recipes that are actually loaded, the appr
 | Stairs → 1 block. It takes as many stairs as the stonecutter makes from one block, so nothing can be duplicated | `stairs_to_blocks` | on |
 | Wall → 1 block | `walls_to_blocks` | on |
 | Blasting for every smelting recipe that takes or makes a stonecutter block, at half the smelting time | `blasting_stonecutter_blocks` | on |
-| Blasting for raw metal blocks → metal blocks (raw iron/copper/gold blocks, plus modded ones found the same way), at 9× the ingot XP. The time is set by `raw_metal_blocks_blasting_time` (default 600 ticks) | `blasting_raw_metal_blocks` | on |
+| Blasting for raw metal blocks → metal blocks (raw iron/copper/gold blocks, plus modded ones found the same way), at 9× the ingot XP. The time is set by `raw_metal_blocks_blasting_time` (default 900 ticks, the same as blasting the 9 raw items one by one) | `blasting_raw_metal_blocks` | on |
 | Smelting for raw metal blocks, at twice the blasting time | `smelting_raw_metal_blocks` | **off** |
 | Blasting for anything that smelts into glass (sand, red sand, `#minecraft:smelts_to_glass`) | `blasting_glass` | on |
 | Extra blasting list, `input, output, xp`. Defaults: 16 coloured terracotta → glazed terracotta, clay ball → brick, clay → terracotta, netherrack → nether brick | `extra_blasting` / `extra_blasting_list` | on |
 | Unpacking list, `input, output, count`. Defaults: clay → 4 clay balls, snow block → 4 snowballs, packed ice → 9 ice, blue ice → 9 packed ice, white wool → 4 string, honeycomb block → 4 honeycomb, quartz block → 4 quartz, glowstone → 4 dust, dripstone block → 4 pointed dripstone, bricks → 4 brick, nether bricks → 4 nether brick. Amethyst, magma and nether wart blocks are left out on purpose: they are mined in bulk without Silk Touch, so unpacking them would be cheaper than vanilla | `unpacking` / `unpacking_list` | on |
+| **Metal salvage**: smelting or blasting metal gear gives back nuggets, scaled by durability. It replaces vanilla's flat 1 nugget for iron and gold tools, armour and horse armour, and adds chainmail and the crossbow. See [Metal salvage](#metal-salvage) | `metal_salvage` / `metal_salvage_percent` / `metal_salvage_list` | on, 33% |
 | Any `#minecraft:stone_crafting_materials` instead of cobblestone (blackstone, cobbled deepslate) in the listed recipes. Defaults: dispenser, dropper, lever, observer, piston. These recipes are changed in place, not duplicated | `stone_crafting_materials` / `stone_crafting_materials_list` | on |
+
+### Metal salvage
+
+An undamaged item gives back `metal_salvage_percent` (default 33%) of the metal it was made from, rounded. A damaged item gives proportionally less, and always at least 1 nugget. Mob-dropped gear is usually badly worn, so mob farms only get a nugget or two per piece.
+
+| Item | Metal in it | Undamaged, at 33% |
+|---|---|---|
+| Pickaxe, axe (iron or gold) | 3 ingots | 9 nuggets |
+| Sword, hoe | 2 ingots | 6 nuggets |
+| Shovel | 1 ingot | 3 nuggets |
+| Helmet | 5 ingots | 15 nuggets |
+| Chestplate | 8 ingots | 24 nuggets |
+| Leggings | 7 ingots | 21 nuggets |
+| Boots | 4 ingots | 12 nuggets |
+| Horse armour (iron or gold) | 7 ingots | 21 nuggets |
+| Chainmail helmet / chestplate / leggings / boots | 35 / 58 / 47 / 24 nuggets of iron (chains + nuggets) | 12 / 19 / 16 / 8 iron nuggets |
+| Crossbow | 1 ingot + half a tripwire hook | 4 iron nuggets |
+
+- `metal_salvage_list` lines are `item, nugget, nuggets of metal in the item`, so modded gear can be added.
+- On 1.21.1 a furnace recipe can only output one item, so EMI, JEI and the recipe book show "1 nugget". The furnace hands out the real amount. While a furnace or blast furnace is open, hovering an item shows what it will give.
+- A worn item is smelted only when the output slot has room for all of its nuggets.
 
 ## 2. Backports
 
@@ -78,20 +100,19 @@ These are copied exactly from that version's vanilla recipe data (pattern, ingre
 
 ## 3. Recipes for uncraftable items
 
-An item only gets a recipe here if there's an obvious one made from existing items. These are deliberately **not** included: nether star, wither skeleton skull, elytra, heart of the sea, echo shard, disc fragments, heavy core, reinforced deepslate, sponge, shulker shell, nautilus shell, mob heads, enchanted golden apple (that one is at the enchanting table instead) and gravel.
+An item only gets a recipe here if there's an obvious one made from existing items. These are deliberately **not** included: nether star, wither skeleton skull, elytra, heart of the sea, echo shard, disc fragments, heavy core, reinforced deepslate, sponge, shulker shell, nautilus shell, mob heads, crying obsidian (piglins barter it often enough), enchanted golden apple (that one is at the enchanting table instead) and gravel.
 
 | Item | Recipe | Makes | Config key |
 |---|---|---|---|
 | Iron / golden / diamond horse armour | `X X` / `XXX` / `X X` (vanilla's leather horse armour shape) | 1 | `uncraftable.iron_horse_armor`, `uncraftable.golden_horse_armor`, `uncraftable.diamond_horse_armor` |
-| Chainmail helmet | `CCC` / `C C` (chains) | 1 | `uncraftable.chainmail_helmet` |
-| Chainmail chestplate | `C C` / `CCC` / `CCC` | 1 | `uncraftable.chainmail_chestplate` |
-| Chainmail leggings | `CCC` / `C C` / `C C` | 1 | `uncraftable.chainmail_leggings` |
-| Chainmail boots | `C C` / `C C` | 1 | `uncraftable.chainmail_boots` |
+| Chainmail helmet | `NCN` / `C C` (C = chain, N = iron nugget). A set costs 76% of the iron in iron armour, since it gives 80% of the protection; all-chain shapes would cost more than iron | 1 | `uncraftable.chainmail_helmet` |
+| Chainmail chestplate | `C C` / `NCN` / `CNC` | 1 | `uncraftable.chainmail_chestplate` |
+| Chainmail leggings | `CNC` / `N N` / `C C` | 1 | `uncraftable.chainmail_leggings` |
+| Chainmail boots | `C C` / `N N` | 1 | `uncraftable.chainmail_boots` |
 | Trident | `SSS` / ` I ` / ` I ` (prismarine shards, iron ingots) | 1 | `uncraftable.trident` |
 | Bell | `SSS` / `WGW` (sticks, any wall, gold ingot) | 1 | `uncraftable.bell` |
-| Totem of Undying | `EGE` / `GNG` / `GGG` (emerald eyes, gold ingots, nether star) | 1 | `uncraftable.totem_of_undying` |
+| Totem of Undying | `EGE` / `GSG` / `GGG` (emerald eyes, gold ingots, an echo shard in the middle). Gold and emeralds can be farmed, so the echo shard from an ancient city is the real cost | 1 | `uncraftable.totem_of_undying` |
 | Glow ink sac | ink sac + glowstone dust | 1 | `uncraftable.glow_ink_sac` |
-| Crying obsidian | obsidian + ghast tear | 1 | `uncraftable.crying_obsidian` |
 | Cobweb | `S S` / ` S ` / `S S` (5 string) | 1 | `uncraftable.cobweb` |
 | Gilded blackstone | 8 gold nuggets around blackstone | 1 | `uncraftable.gilded_blackstone` |
 | Red sand | 8 sand around red dye | 8 | `uncraftable.red_sand` |
@@ -113,8 +134,6 @@ An item only gets a recipe here if there's an obvious one made from existing ite
 | Any dead coral block → 3 bone meal | | `useless.dead_coral_block_to_bone_meal` |
 | Any dead coral fan → 1 bone meal | | `useless.dead_coral_fan_to_bone_meal` |
 | Any dead coral → 1 bone meal | | `useless.dead_coral_to_bone_meal` |
-| Crossbow → 1 iron nugget (furnace) | 0.1 XP, like vanilla's iron gear | `useless.crossbow_smelting` |
-| Crossbow → 1 iron nugget (blast furnace) | 0.1 XP | `useless.crossbow_blasting` |
 
 Cured Flesh is a new item (`commonsensecrafting:cured_flesh`) in the Ingredients creative tab. It isn't food.
 

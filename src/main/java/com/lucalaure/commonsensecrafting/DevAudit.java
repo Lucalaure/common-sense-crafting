@@ -18,7 +18,8 @@ public final class DevAudit {
 	private static final List<String> COMMON_TARGETS = List.of(
 			"net.minecraft.world.item.crafting.RecipeManager",
 			"net.minecraft.advancements.critereon.InventoryChangeTrigger",
-			"net.minecraft.world.inventory.EnchantmentMenu");
+			"net.minecraft.world.inventory.EnchantmentMenu",
+			"net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity");
 	private static final List<String> CLIENT_TARGETS = List.of(
 			"net.minecraft.client.gui.screens.inventory.EnchantmentScreen");
 

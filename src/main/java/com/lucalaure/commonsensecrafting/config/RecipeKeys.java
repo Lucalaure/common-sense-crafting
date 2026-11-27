@@ -25,7 +25,7 @@ public final class RecipeKeys {
 			"iron_horse_armor", "golden_horse_armor", "diamond_horse_armor",
 			"chainmail_helmet", "chainmail_chestplate", "chainmail_leggings", "chainmail_boots",
 			"trident", "bell", "totem_of_undying",
-			"glow_ink_sac", "crying_obsidian", "cobweb", "gilded_blackstone", "red_sand",
+			"glow_ink_sac", "cobweb", "gilded_blackstone", "red_sand",
 			"calcite", "tuff", "grass_block", "mycelium", "podzol", "budding_amethyst"};
 	/** Off by default: makes amethyst infinitely renewable. */
 	public static final Set<String> UNCRAFTABLE_OFF_BY_DEFAULT = Set.of("budding_amethyst");
@@ -38,10 +38,8 @@ public final class RecipeKeys {
 	public static final String DEAD_BUSH_TO_STICKS = "useless.dead_bush_to_sticks";
 	public static final String DEAD_CORAL_BLOCK_TO_BONE_MEAL = "useless.dead_coral_block_to_bone_meal";
 	public static final String DEAD_CORAL_FAN_TO_BONE_MEAL = "useless.dead_coral_fan_to_bone_meal";
-	public static final String CROSSBOW_SMELTING = "useless.crossbow_smelting";
-	public static final String CROSSBOW_BLASTING = "useless.crossbow_blasting";
 	private static final String[] USELESS = {CURED_FLESH_SMOKING, CURED_FLESH_CAMPFIRE, CURED_FLESH_TO_LEATHER,
-			DEAD_BUSH_TO_STICKS, DEAD_CORAL_BLOCK_TO_BONE_MEAL, DEAD_CORAL_TO_BONE_MEAL, DEAD_CORAL_FAN_TO_BONE_MEAL, CROSSBOW_SMELTING, CROSSBOW_BLASTING};
+			DEAD_BUSH_TO_STICKS, DEAD_CORAL_BLOCK_TO_BONE_MEAL, DEAD_CORAL_TO_BONE_MEAL, DEAD_CORAL_FAN_TO_BONE_MEAL};
 
 	public static String uncraftable(String item) {
 		return "uncraftable." + item;

@@ -73,15 +73,6 @@ public class UselessRecipeProvider extends FabricRecipeProvider {
 						.of(Items.DEAD_TUBE_CORAL, Items.DEAD_BRAIN_CORAL, Items.DEAD_BUBBLE_CORAL,
 								Items.DEAD_FIRE_CORAL, Items.DEAD_HORN_CORAL)))
 				.save(when(exporter, RecipeKeys.DEAD_CORAL_TO_BONE_MEAL), CommonSenseCrafting.id("bone_meal_from_dead_coral"));
-
-		// Crossbow -> iron nugget, like vanilla's iron gear (0.1 xp, 200 / 100 ticks).
-		Ingredient crossbow = Ingredient.of(Items.CROSSBOW);
-		SimpleCookingRecipeBuilder.smelting(crossbow, RecipeCategory.MISC, Items.IRON_NUGGET, 0.1f, 200)
-				.unlockedBy("has_crossbow", has(Items.CROSSBOW))
-				.save(when(exporter, RecipeKeys.CROSSBOW_SMELTING), CommonSenseCrafting.id("iron_nugget_from_smelting_crossbow"));
-		SimpleCookingRecipeBuilder.blasting(crossbow, RecipeCategory.MISC, Items.IRON_NUGGET, 0.1f, 100)
-				.unlockedBy("has_crossbow", has(Items.CROSSBOW))
-				.save(when(exporter, RecipeKeys.CROSSBOW_BLASTING), CommonSenseCrafting.id("iron_nugget_from_blasting_crossbow"));
 	}
 
 	private RecipeOutput when(RecipeOutput exporter, String key) {

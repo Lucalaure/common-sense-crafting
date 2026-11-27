@@ -7,5 +7,6 @@
   "gui.commonsensecrafting.bookshelves_needed": "Needs %s bookshelves",
   "gui.commonsensecrafting.enchanting_table": "Enchanting Table",
   "item.commonsensecrafting.cured_flesh": "Cured Flesh",
-  "tag.item.commonsensecrafting.metal_nuggets": "Metal Nuggets"
+  "tag.item.commonsensecrafting.metal_nuggets": "Metal Nuggets",
+  "tooltip.commonsensecrafting.metal_salvage": "Smelts into %s × %s"
 }

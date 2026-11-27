@@ -2,7 +2,7 @@
 
 Computed by applying the Phase 1 rules to the vanilla 1.21.1 recipe data. Modded blocks (Cobblemon etc.) add more at runtime.
 
-**191 recipes**, 0 skipped because the grid is already used.
+**241 recipes**, 0 skipped because the grid is already used.
 
 ## Slabs → full block (crafting) — 59
 
@@ -188,9 +188,9 @@ Computed by applying the Phase 1 rules to the vanilla 1.21.1 recipe data. Modded
 
 ## Blasting: raw metal blocks — 3
 
-- raw_copper_block → copper_block (6.3 xp, 600 ticks)  *(smelting copy off by default)*
-- raw_gold_block → gold_block (9.0 xp, 600 ticks)  *(smelting copy off by default)*
-- raw_iron_block → iron_block (6.3 xp, 600 ticks)  *(smelting copy off by default)*
+- raw_copper_block → copper_block (6.3 xp, 900 ticks)  *(smelting copy off by default)*
+- raw_gold_block → gold_block (9.0 xp, 900 ticks)  *(smelting copy off by default)*
+- raw_iron_block → iron_block (6.3 xp, 900 ticks)  *(smelting copy off by default)*
 
 ## Blasting: extra list — 19
 
@@ -221,6 +221,34 @@ Computed by applying the Phase 1 rules to the vanilla 1.21.1 recipe data. Modded
 - `minecraft:lever` — cobblestone → any `#minecraft:stone_crafting_materials` (replaced in place)
 - `minecraft:observer` — cobblestone → any `#minecraft:stone_crafting_materials` (replaced in place)
 - `minecraft:piston` — cobblestone → any `#minecraft:stone_crafting_materials` (replaced in place)
+
+## Metal salvage (smelting + blasting, scaled by durability) — 50
+
+- iron_pickaxe → up to 9 iron_nugget (smelting and blasting)
+- iron_axe → up to 9 iron_nugget (smelting and blasting)
+- iron_shovel → up to 3 iron_nugget (smelting and blasting)
+- iron_hoe → up to 6 iron_nugget (smelting and blasting)
+- iron_sword → up to 6 iron_nugget (smelting and blasting)
+- iron_helmet → up to 15 iron_nugget (smelting and blasting)
+- iron_chestplate → up to 24 iron_nugget (smelting and blasting)
+- iron_leggings → up to 21 iron_nugget (smelting and blasting)
+- iron_boots → up to 12 iron_nugget (smelting and blasting)
+- iron_horse_armor → up to 21 iron_nugget (smelting and blasting)
+- golden_pickaxe → up to 9 gold_nugget (smelting and blasting)
+- golden_axe → up to 9 gold_nugget (smelting and blasting)
+- golden_shovel → up to 3 gold_nugget (smelting and blasting)
+- golden_hoe → up to 6 gold_nugget (smelting and blasting)
+- golden_sword → up to 6 gold_nugget (smelting and blasting)
+- golden_helmet → up to 15 gold_nugget (smelting and blasting)
+- golden_chestplate → up to 24 gold_nugget (smelting and blasting)
+- golden_leggings → up to 21 gold_nugget (smelting and blasting)
+- golden_boots → up to 12 gold_nugget (smelting and blasting)
+- golden_horse_armor → up to 21 gold_nugget (smelting and blasting)
+- chainmail_helmet → up to 12 iron_nugget (smelting and blasting)
+- chainmail_chestplate → up to 19 iron_nugget (smelting and blasting)
+- chainmail_leggings → up to 16 iron_nugget (smelting and blasting)
+- chainmail_boots → up to 8 iron_nugget (smelting and blasting)
+- crossbow → up to 4 iron_nugget (smelting and blasting)
 
 ## Skipped (would clash with an existing recipe) — 0
 

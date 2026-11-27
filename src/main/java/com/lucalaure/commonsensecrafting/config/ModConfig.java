@@ -82,7 +82,10 @@ public class ModConfig {
 
 		public boolean blasting_raw_metal_blocks = true;
 		public boolean smelting_raw_metal_blocks = false;
-		public int raw_metal_blocks_blasting_time = 600;
+		/** 900 = the 9 raw items at 100 ticks each, so storing ore as blocks is no faster. Smelting takes twice as long. */
+		public int raw_metal_blocks_blasting_time = 900;
+		/** The 1.0.x default, which made a raw block faster than its 9 raw items; moved to 900 on load. */
+		public static final int OLD_RAW_BLOCK_TIME = 600;
 
 		public boolean blasting_glass = true;
 
@@ -116,6 +119,37 @@ public class ModConfig {
 				"minecraft:lever",
 				"minecraft:observer",
 				"minecraft:piston"));
+
+		/**
+		 * Smelting or blasting metal equipment gives back part of its metal as nuggets, scaled by remaining
+		 * durability. Replaces vanilla's flat 1 nugget for the listed items.
+		 */
+		public boolean metal_salvage = true;
+		/** Share of the item's metal returned at full durability, 1-100. */
+		public int metal_salvage_percent = 33;
+		/** {@code "item, nugget, nuggets of metal in the item"} */
+		public List<String> metal_salvage_list = defaultMetalSalvage();
+
+		public int metalSalvagePercent() {
+			return Math.max(1, Math.min(100, metal_salvage_percent));
+		}
+
+		private static List<String> defaultMetalSalvage() {
+			List<String> list = new ArrayList<>();
+			// Nuggets of metal used to craft each piece (9 per ingot).
+			String[][] gear = {{"pickaxe", "27"}, {"axe", "27"}, {"shovel", "9"}, {"hoe", "18"}, {"sword", "18"},
+					{"helmet", "45"}, {"chestplate", "72"}, {"leggings", "63"}, {"boots", "36"}, {"horse_armor", "63"}};
+			for (String[] g : gear) list.add("minecraft:iron_" + g[0] + ", minecraft:iron_nugget, " + g[1]);
+			for (String[] g : gear) list.add("minecraft:golden_" + g[0] + ", minecraft:gold_nugget, " + g[1]);
+			// Chainmail is chains (11 nuggets each) and nuggets here; see UncraftableRecipeProvider.
+			list.add("minecraft:chainmail_helmet, minecraft:iron_nugget, 35");
+			list.add("minecraft:chainmail_chestplate, minecraft:iron_nugget, 58");
+			list.add("minecraft:chainmail_leggings, minecraft:iron_nugget, 47");
+			list.add("minecraft:chainmail_boots, minecraft:iron_nugget, 24");
+			// 1 ingot + half a tripwire hook (a hook recipe makes 2 from 1 ingot).
+			list.add("minecraft:crossbow, minecraft:iron_nugget, 13");
+			return list;
+		}
 
 		private static List<String> defaultExtraBlasting() {
 			List<String> list = new ArrayList<>();

@@ -26,5 +26,6 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		builder.add("gui.commonsensecrafting.enchanting_table", "Enchanting Table");
 		builder.add("emi.category.commonsensecrafting.enchanting_table", "Enchanting Table");
 		builder.add("gui.commonsensecrafting.bookshelves_needed", "Needs %s bookshelves");
+		builder.add("tooltip.commonsensecrafting.metal_salvage", "Smelts into %s × %s");
 	}
 }

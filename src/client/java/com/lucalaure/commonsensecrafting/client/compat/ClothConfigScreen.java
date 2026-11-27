@@ -60,6 +60,11 @@ final class ClothConfigScreen {
 		toggle(gen, e, "Any stone instead of cobblestone", d.stone_crafting_materials, dd.stone_crafting_materials, v -> d.stone_crafting_materials = v);
 		strList(gen, e, "Recipes that accept any stone", d.stone_crafting_materials_list, dd.stone_crafting_materials_list,
 				v -> d.stone_crafting_materials_list = v);
+		toggle(gen, e, "Smelt metal gear into nuggets, scaled by durability", d.metal_salvage, dd.metal_salvage, v -> d.metal_salvage = v);
+		gen.addEntry(e.startIntSlider(Component.literal("Metal returned at full durability (%)"), d.metal_salvage_percent, 1, 100)
+				.setDefaultValue(dd.metal_salvage_percent).setTooltip(RELOAD_NOTE).setSaveConsumer(v -> d.metal_salvage_percent = v).build());
+		strList(gen, e, "Metal gear (item, nugget, nuggets of metal in it)", d.metal_salvage_list, dd.metal_salvage_list,
+				v -> d.metal_salvage_list = v);
 		strList(gen, e, "Disabled generated recipe IDs (* = prefix)", cfg.disabled_generated, List.of(), v -> cfg.disabled_generated = v);
 
 		// Individual static recipes (Phases 2-4)
