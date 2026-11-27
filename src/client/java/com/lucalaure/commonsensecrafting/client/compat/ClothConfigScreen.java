@@ -46,10 +46,6 @@ final class ClothConfigScreen {
 		toggle(gen, e, "2 slabs -> block", d.slabs_to_blocks, dd.slabs_to_blocks, v -> d.slabs_to_blocks = v);
 		toggle(gen, e, "Stairs -> block", d.stairs_to_blocks, dd.stairs_to_blocks, v -> d.stairs_to_blocks = v);
 		toggle(gen, e, "Walls -> block", d.walls_to_blocks, dd.walls_to_blocks, v -> d.walls_to_blocks = v);
-		toggle(gen, e, "2x2 stairs", d.stairs_2x2, dd.stairs_2x2, v -> d.stairs_2x2 = v);
-		gen.addEntry(e.startIntField(Component.literal("2x2 stairs per block (no stonecutter recipe)"), d.stairs_2x2_fallback_per_block)
-				.setDefaultValue(dd.stairs_2x2_fallback_per_block).setMin(1).setMax(21)
-				.setSaveConsumer(v -> d.stairs_2x2_fallback_per_block = v).build());
 		toggle(gen, e, "Blasting for stonecutter blocks", d.blasting_stonecutter_blocks, dd.blasting_stonecutter_blocks, v -> d.blasting_stonecutter_blocks = v);
 		toggle(gen, e, "Blasting for raw metal blocks", d.blasting_raw_metal_blocks, dd.blasting_raw_metal_blocks, v -> d.blasting_raw_metal_blocks = v);
 		toggle(gen, e, "Smelting for raw metal blocks", d.smelting_raw_metal_blocks, dd.smelting_raw_metal_blocks, v -> d.smelting_raw_metal_blocks = v);

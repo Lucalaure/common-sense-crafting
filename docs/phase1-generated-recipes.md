@@ -2,7 +2,7 @@
 
 Computed by applying the Phase 1 rules to the vanilla 1.21.1 recipe data. Modded blocks (Cobblemon etc.) add more at runtime.
 
-**250 recipes**, 0 skipped because the grid is already used.
+**191 recipes**, 0 skipped because the grid is already used.
 
 ## Slabs → full block (crafting) — 59
 
@@ -125,65 +125,6 @@ Computed by applying the Phase 1 rules to the vanilla 1.21.1 recipe data. Modded
 - 1 waxed_weathered_cut_copper_stairs → 1 waxed_weathered_cut_copper
 - 1 weathered_cut_copper_stairs → 1 weathered_cut_copper
 
-## 2x2 stairs (crafting, fits the inventory grid) — 56
-
-- 3 acacia_planks (`# `/`##`) → 3 acacia_stairs  *(no stonecutter recipe, fallback)*
-- 3 andesite (`# `/`##`) → 3 andesite_stairs
-- 3 bamboo_mosaic (`# `/`##`) → 3 bamboo_mosaic_stairs  *(no stonecutter recipe, fallback)*
-- 3 bamboo_planks (`# `/`##`) → 3 bamboo_stairs  *(no stonecutter recipe, fallback)*
-- 3 birch_planks (`# `/`##`) → 3 birch_stairs  *(no stonecutter recipe, fallback)*
-- 3 blackstone (`# `/`##`) → 3 blackstone_stairs
-- 3 bricks (`# `/`##`) → 3 brick_stairs
-- 3 cherry_planks (`# `/`##`) → 3 cherry_stairs  *(no stonecutter recipe, fallback)*
-- 3 cobbled_deepslate (`# `/`##`) → 3 cobbled_deepslate_stairs
-- 3 cobblestone (`# `/`##`) → 3 cobblestone_stairs
-- 3 crimson_planks (`# `/`##`) → 3 crimson_stairs  *(no stonecutter recipe, fallback)*
-- 3 cut_copper (`# `/`##`) → 3 cut_copper_stairs
-- 3 dark_oak_planks (`# `/`##`) → 3 dark_oak_stairs  *(no stonecutter recipe, fallback)*
-- 3 dark_prismarine (`# `/`##`) → 3 dark_prismarine_stairs
-- 3 deepslate_bricks (`# `/`##`) → 3 deepslate_brick_stairs
-- 3 deepslate_tiles (`# `/`##`) → 3 deepslate_tile_stairs
-- 3 diorite (`# `/`##`) → 3 diorite_stairs
-- 3 end_stone_bricks (`# `/`##`) → 3 end_stone_brick_stairs
-- 3 exposed_cut_copper (`# `/`##`) → 3 exposed_cut_copper_stairs
-- 3 granite (`# `/`##`) → 3 granite_stairs
-- 3 jungle_planks (`# `/`##`) → 3 jungle_stairs  *(no stonecutter recipe, fallback)*
-- 3 mangrove_planks (`# `/`##`) → 3 mangrove_stairs  *(no stonecutter recipe, fallback)*
-- 3 mossy_cobblestone (`# `/`##`) → 3 mossy_cobblestone_stairs
-- 3 mossy_stone_bricks (`# `/`##`) → 3 mossy_stone_brick_stairs
-- 3 mud_bricks (`# `/`##`) → 3 mud_brick_stairs
-- 3 nether_bricks (`# `/`##`) → 3 nether_brick_stairs
-- 3 oak_planks (`# `/`##`) → 3 oak_stairs  *(no stonecutter recipe, fallback)*
-- 3 oxidized_cut_copper (`# `/`##`) → 3 oxidized_cut_copper_stairs
-- 3 polished_andesite (`# `/`##`) → 3 polished_andesite_stairs
-- 3 polished_blackstone_bricks (`# `/`##`) → 3 polished_blackstone_brick_stairs
-- 3 polished_blackstone (`# `/`##`) → 3 polished_blackstone_stairs
-- 3 polished_deepslate (`# `/`##`) → 3 polished_deepslate_stairs
-- 3 polished_diorite (`# `/`##`) → 3 polished_diorite_stairs
-- 3 polished_granite (`# `/`##`) → 3 polished_granite_stairs
-- 3 polished_tuff (`# `/`##`) → 3 polished_tuff_stairs
-- 3 prismarine_bricks (`# `/`##`) → 3 prismarine_brick_stairs
-- 3 prismarine (`# `/`##`) → 3 prismarine_stairs
-- 3 purpur_block (`# `/`##`) → 3 purpur_stairs
-- 3 quartz_block (`# `/`##`) → 3 quartz_stairs
-- 3 red_nether_bricks (`# `/`##`) → 3 red_nether_brick_stairs
-- 3 red_sandstone (`# `/`##`) → 3 red_sandstone_stairs
-- 3 sandstone (`# `/`##`) → 3 sandstone_stairs
-- 3 smooth_quartz (`# `/`##`) → 3 smooth_quartz_stairs
-- 3 smooth_red_sandstone (`# `/`##`) → 3 smooth_red_sandstone_stairs
-- 3 smooth_sandstone (`# `/`##`) → 3 smooth_sandstone_stairs
-- 3 spruce_planks (`# `/`##`) → 3 spruce_stairs  *(no stonecutter recipe, fallback)*
-- 3 stone_bricks (`# `/`##`) → 3 stone_brick_stairs
-- 3 stone (`# `/`##`) → 3 stone_stairs
-- 3 tuff_bricks (`# `/`##`) → 3 tuff_brick_stairs
-- 3 tuff (`# `/`##`) → 3 tuff_stairs
-- 3 warped_planks (`# `/`##`) → 3 warped_stairs  *(no stonecutter recipe, fallback)*
-- 3 waxed_cut_copper (`# `/`##`) → 3 waxed_cut_copper_stairs
-- 3 waxed_exposed_cut_copper (`# `/`##`) → 3 waxed_exposed_cut_copper_stairs
-- 3 waxed_oxidized_cut_copper (`# `/`##`) → 3 waxed_oxidized_cut_copper_stairs
-- 3 waxed_weathered_cut_copper (`# `/`##`) → 3 waxed_weathered_cut_copper_stairs
-- 3 weathered_cut_copper (`# `/`##`) → 3 weathered_cut_copper_stairs
-
 ## Walls → full block (crafting, shapeless) — 25
 
 - 1 andesite_wall → 1 andesite
@@ -212,22 +153,19 @@ Computed by applying the Phase 1 rules to the vanilla 1.21.1 recipe data. Modded
 - 1 tuff_brick_wall → 1 tuff_bricks
 - 1 tuff_wall → 1 tuff
 
-## Unpacking (crafting, shapeless) — 14
+## Unpacking (crafting, shapeless) — 11
 
 - 1 clay → 4 clay_ball
 - 1 snow_block → 4 snowball
 - 1 packed_ice → 9 ice
 - 1 blue_ice → 9 packed_ice
 - 1 white_wool → 4 string
-- 1 amethyst_block → 4 amethyst_shard
 - 1 honeycomb_block → 4 honeycomb
 - 1 quartz_block → 4 quartz
 - 1 glowstone → 4 glowstone_dust
-- 1 magma_block → 4 magma_cream
 - 1 dripstone_block → 4 pointed_dripstone
 - 1 bricks → 4 brick
 - 1 nether_bricks → 4 nether_brick
-- 1 nether_wart_block → 9 nether_wart
 
 ## Blasting: glass — 1
 

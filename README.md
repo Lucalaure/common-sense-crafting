@@ -43,7 +43,7 @@ These are built at load time from the recipes that are actually loaded, the appr
 
 - A recipe is skipped if its crafting grid or furnace input is already used by another recipe.
 - They're rebuilt on every `/reload`.
-- With vanilla alone this makes **250 recipes**. The full list is in [docs/phase1-generated-recipes.md](docs/phase1-generated-recipes.md).
+- With vanilla alone this makes **191 recipes**. The full list is in [docs/phase1-generated-recipes.md](docs/phase1-generated-recipes.md).
 - Each one gets a recipe ID like `commonsensecrafting:generated/<kind>/<namespace>/<item>`, which you can put in `disabled_generated`.
 - Each one unlocks in the recipe book when you pick up one of its ingredients.
 
@@ -52,13 +52,12 @@ These are built at load time from the recipes that are actually loaded, the appr
 | 2 slabs → 1 block, shapeless. If 2 stacked slabs already craft something (e.g. chiseled stone bricks), it's 2 slabs **side by side** instead | `slabs_to_blocks` | on |
 | Stairs → 1 block. It takes as many stairs as the stonecutter makes from one block, so nothing can be duplicated | `stairs_to_blocks` | on |
 | Wall → 1 block | `walls_to_blocks` | on |
-| 3 blocks in a 2×2 stair shape (`# `/`##`, fits the inventory grid) → 3 × the stonecutter yield. Blocks with no stonecutter recipe, like planks, use `stairs_2x2_fallback_per_block` (default 1) | `stairs_2x2` | on |
 | Blasting for every smelting recipe that takes or makes a stonecutter block, at half the smelting time | `blasting_stonecutter_blocks` | on |
 | Blasting for raw metal blocks → metal blocks (raw iron/copper/gold blocks, plus modded ones found the same way), at 9× the ingot XP. The time is set by `raw_metal_blocks_blasting_time` (default 600 ticks) | `blasting_raw_metal_blocks` | on |
 | Smelting for raw metal blocks, at twice the blasting time | `smelting_raw_metal_blocks` | **off** |
 | Blasting for anything that smelts into glass (sand, red sand, `#minecraft:smelts_to_glass`) | `blasting_glass` | on |
 | Extra blasting list, `input, output, xp`. Defaults: 16 coloured terracotta → glazed terracotta, clay ball → brick, clay → terracotta, netherrack → nether brick | `extra_blasting` / `extra_blasting_list` | on |
-| Unpacking list, `input, output, count`. Defaults: clay → 4 clay balls, snow block → 4 snowballs, packed ice → 9 ice, blue ice → 9 packed ice, white wool → 4 string, amethyst block → 4 shards, honeycomb block → 4 honeycomb, quartz block → 4 quartz, glowstone → 4 dust, magma block → 4 magma cream, dripstone block → 4 pointed dripstone, bricks → 4 brick, nether bricks → 4 nether brick, nether wart block → 9 nether wart | `unpacking` / `unpacking_list` | on |
+| Unpacking list, `input, output, count`. Defaults: clay → 4 clay balls, snow block → 4 snowballs, packed ice → 9 ice, blue ice → 9 packed ice, white wool → 4 string, honeycomb block → 4 honeycomb, quartz block → 4 quartz, glowstone → 4 dust, dripstone block → 4 pointed dripstone, bricks → 4 brick, nether bricks → 4 nether brick. Amethyst, magma and nether wart blocks are left out on purpose: they are mined in bulk without Silk Touch, so unpacking them would be cheaper than vanilla | `unpacking` / `unpacking_list` | on |
 | Any `#minecraft:stone_crafting_materials` instead of cobblestone (blackstone, cobbled deepslate) in the listed recipes. Defaults: dispenser, dropper, lever, observer, piston. These recipes are changed in place, not duplicated | `stone_crafting_materials` / `stone_crafting_materials_list` | on |
 
 ## 2. Backports
@@ -107,8 +106,7 @@ An item only gets a recipe here if there's an obvious one made from existing ite
 
 | Recipe | Details | Config key |
 |---|---|---|
-| Rotten flesh → **Cured Flesh** (furnace) | 0.1 XP, 200 ticks | `useless.cured_flesh_smelting` |
-| Rotten flesh → Cured Flesh (smoker) | 0.1 XP, 100 ticks | `useless.cured_flesh_smoking` |
+| Rotten flesh → **Cured Flesh** (smoker) | 0.1 XP, 100 ticks | `useless.cured_flesh_smoking` |
 | Rotten flesh → Cured Flesh (campfire) | 600 ticks | `useless.cured_flesh_campfire` |
 | 4 Cured Flesh in a 2×2 → 1 leather | | `useless.cured_flesh_to_leather` |
 | Dead bush → 2 sticks | | `useless.dead_bush_to_sticks` |
@@ -162,4 +160,4 @@ The fixed recipes are written by data generators in `src/main/java/.../datagen`,
 
 - MIT licence, © 2026 Lucalaure. See [LICENSE](LICENSE).
 - The generated recipes are based on the approach of **Wishful Recipes** by MarsThePlanet (MIT). This is a re-implementation; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- The Cured Flesh texture is from **Zombie Leather** by panda-hackerman (Unlicense).
+- The Cured Flesh texture is `rotten_leather.png` from **Undead Leather** by kckarnige (MPL-2.0). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -31,7 +31,6 @@ public final class RecipeKeys {
 	public static final Set<String> UNCRAFTABLE_OFF_BY_DEFAULT = Set.of("budding_amethyst");
 
 	// Phase 4: recipes for useless items.
-	public static final String CURED_FLESH_SMELTING = "useless.cured_flesh_smelting";
 	public static final String CURED_FLESH_SMOKING = "useless.cured_flesh_smoking";
 	public static final String CURED_FLESH_CAMPFIRE = "useless.cured_flesh_campfire";
 	public static final String CURED_FLESH_TO_LEATHER = "useless.cured_flesh_to_leather";
@@ -41,7 +40,7 @@ public final class RecipeKeys {
 	public static final String DEAD_CORAL_FAN_TO_BONE_MEAL = "useless.dead_coral_fan_to_bone_meal";
 	public static final String CROSSBOW_SMELTING = "useless.crossbow_smelting";
 	public static final String CROSSBOW_BLASTING = "useless.crossbow_blasting";
-	private static final String[] USELESS = {CURED_FLESH_SMELTING, CURED_FLESH_SMOKING, CURED_FLESH_CAMPFIRE, CURED_FLESH_TO_LEATHER,
+	private static final String[] USELESS = {CURED_FLESH_SMOKING, CURED_FLESH_CAMPFIRE, CURED_FLESH_TO_LEATHER,
 			DEAD_BUSH_TO_STICKS, DEAD_CORAL_BLOCK_TO_BONE_MEAL, DEAD_CORAL_TO_BONE_MEAL, DEAD_CORAL_FAN_TO_BONE_MEAL, CROSSBOW_SMELTING, CROSSBOW_BLASTING};
 
 	public static String uncraftable(String item) {

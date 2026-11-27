@@ -100,7 +100,7 @@ public final class DynamicRecipes {
 			wallCandidates.forEach((r, c) -> walls.put(r, baseBlock(r, c, "_wall")));
 
 			if (cfg.slabs_to_blocks) slabsToBlocks();
-			if (cfg.stairs_to_blocks || cfg.stairs_2x2) stairs();
+			if (cfg.stairs_to_blocks) stairs();
 			if (cfg.walls_to_blocks) wallsToBlocks();
 			if (cfg.unpacking) unpacking();
 			if (cfg.blasting_glass) blastingGlass();
@@ -228,23 +228,14 @@ public final class DynamicRecipes {
 
 		private void stairs() {
 			stairs.forEach((stair, block) -> {
-				int perBlock = stonecutterYield.getOrDefault(block + "|" + stair, Math.max(1, cfg.stairs_2x2_fallback_per_block));
+				int perBlock = stonecutterYield.getOrDefault(block + "|" + stair, 1);
 
 				// N stairs -> 1 block, where N is how many stairs one block makes, so nothing can be duplicated.
-				if (cfg.stairs_to_blocks && perBlock <= 9) {
+				if (perBlock <= 9) {
 					List<String> ings = Collections.nCopies(perBlock, stair);
 					if (crafting.conflictsShapeless(ings)) clash("stairs_to_block", stair);
 					else if (emit("stairs_to_block", stair, RecipeJson.shapeless("building", ings, block, 1), List.of(stair)))
 						crafting.addGeneratedShapeless(ings);
-				}
-
-				// 3 blocks in a 2x2 step -> 3x the stonecutter yield.
-				if (cfg.stairs_2x2) {
-					List<String> pattern = List.of("# ", "##");
-					int count = Math.min(64, 3 * perBlock);
-					if (crafting.conflictsShaped(pattern, block)) clash("stairs_2x2", block);
-					else if (emit("stairs_2x2", stair, RecipeJson.shaped("building", pattern, block, stair, count), List.of(block)))
-						crafting.addGeneratedShaped(pattern, block);
 				}
 			});
 		}

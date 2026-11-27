@@ -78,10 +78,6 @@ public class ModConfig {
 		public boolean stairs_to_blocks = true;
 		public boolean walls_to_blocks = true;
 
-		public boolean stairs_2x2 = true;
-		/** Output per block when a stair has no stonecutting recipe to read the yield from. */
-		public int stairs_2x2_fallback_per_block = 1;
-
 		public boolean blasting_stonecutter_blocks = true;
 
 		public boolean blasting_raw_metal_blocks = true;
@@ -102,15 +98,14 @@ public class ModConfig {
 				"minecraft:packed_ice, minecraft:ice, 9",
 				"minecraft:blue_ice, minecraft:packed_ice, 9",
 				"minecraft:white_wool, minecraft:string, 4",
-				"minecraft:amethyst_block, minecraft:amethyst_shard, 4",
 				"minecraft:honeycomb_block, minecraft:honeycomb, 4",
 				"minecraft:quartz_block, minecraft:quartz, 4",
 				"minecraft:glowstone, minecraft:glowstone_dust, 4",
-				"minecraft:magma_block, minecraft:magma_cream, 4",
 				"minecraft:dripstone_block, minecraft:pointed_dripstone, 4",
 				"minecraft:bricks, minecraft:brick, 4",
-				"minecraft:nether_bricks, minecraft:nether_brick, 4",
-				"minecraft:nether_wart_block, minecraft:nether_wart, 9"));
+				"minecraft:nether_bricks, minecraft:nether_brick, 4"));
+		// Not amethyst_block, magma_block or nether_wart_block: those blocks are mined in bulk without
+		// Silk Touch, so unpacking them would undercut geodes, magma cubes and fortress nether wart.
 		// Not bamboo_block -> bamboo: 1 bamboo block already crafts into 2 bamboo planks.
 
 		public boolean stone_crafting_materials = true;

@@ -27,10 +27,8 @@ public class UselessRecipeProvider extends FabricRecipeProvider {
 	public void buildRecipes(RecipeOutput exporter) {
 		Ingredient rottenFlesh = Ingredient.of(Items.ROTTEN_FLESH);
 
-		// Rotten flesh -> Cured Flesh. 0.1 xp (not food's 0.35), since zombie farms make flesh in bulk.
-		SimpleCookingRecipeBuilder.smelting(rottenFlesh, RecipeCategory.MISC, ModItems.CURED_FLESH, 0.1f, 200)
-				.unlockedBy("has_rotten_flesh", has(Items.ROTTEN_FLESH))
-				.save(when(exporter, RecipeKeys.CURED_FLESH_SMELTING), CommonSenseCrafting.id("cured_flesh_from_smelting"));
+		// Rotten flesh -> Cured Flesh, by smoking only (curing is smoking; a plain furnace doesn't cure).
+		// 0.1 xp (not food's 0.35), since zombie farms make flesh in bulk.
 		SimpleCookingRecipeBuilder.smoking(rottenFlesh, RecipeCategory.MISC, ModItems.CURED_FLESH, 0.1f, 100)
 				.unlockedBy("has_rotten_flesh", has(Items.ROTTEN_FLESH))
 				.save(when(exporter, RecipeKeys.CURED_FLESH_SMOKING), CommonSenseCrafting.id("cured_flesh_from_smoking"));

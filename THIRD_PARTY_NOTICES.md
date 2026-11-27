@@ -1,13 +1,12 @@
 # Third-party notices
 
-## Zombie Leather (Cured Flesh texture)
+## Undead Leather (Cured Flesh texture)
 
-`assets/commonsensecrafting/textures/item/cured_flesh.png` is
-`smoked_rotten_flesh.png` from Zombie Leather by panda-hackerman
-(https://github.com/panda-hackerman/ZombieLeatherFabric,
-https://modrinth.com/project/Tnb4KFec), released under the Unlicense (public domain).
-No attribution is required; credited here anyway. The texture is a re-shade of
-vanilla Minecraft's rotten flesh, so its outline derives from Mojang's artwork.
+`assets/commonsensecrafting/textures/item/cured_flesh.png` is `rotten_leather.png`
+from Undead Leather by kckarnige (https://github.com/kckarnige/UndeadLeather,
+https://modrinth.com/mod/undead-leather), unmodified. It is covered by the
+Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/), not by this mod's MIT
+licence; its source form is the PNG file itself.
 
 ## Wishful Recipes
 

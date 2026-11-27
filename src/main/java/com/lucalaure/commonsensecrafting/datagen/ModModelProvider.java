@@ -17,7 +17,7 @@ public class ModModelProvider extends FabricModelProvider {
 
 	@Override
 	public void generateItemModels(ItemModelGenerators generator) {
-		// Texture: Zombie Leather's smoked rotten flesh (Unlicense), see THIRD_PARTY_NOTICES.md.
+		// Texture: Undead Leather's rotten_leather.png (MPL-2.0), see THIRD_PARTY_NOTICES.md.
 		generator.generateFlatItem(ModItems.CURED_FLESH, ModelTemplates.FLAT_ITEM);
 	}
 }

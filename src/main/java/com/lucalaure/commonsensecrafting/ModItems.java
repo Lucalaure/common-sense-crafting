@@ -10,7 +10,7 @@ import net.minecraft.world.item.Items;
 public final class ModItems {
 	private ModItems() {}
 
-	/** Smelted or smoked rotten flesh; 4 in a 2x2 make 1 leather. Not food. */
+	/** Smoked rotten flesh (smoker or campfire); 4 in a 2x2 make 1 leather. Not food. */
 	public static final Item CURED_FLESH = Registry.register(BuiltInRegistries.ITEM,
 			CommonSenseCrafting.id("cured_flesh"), new Item(new Item.Properties()));
 
