@@ -33,7 +33,7 @@ public class CommonSenseCrafting implements ModInitializer {
 
 		if (DevAudit.requested()) {
 			ServerLifecycleEvents.SERVER_STARTED.register(server -> {
-				if (server.isDedicatedServer()) DevAudit.run("server");
+				if (server.isDedicatedServer()) { DevAudit.run("server"); DevAudit.recipeReport(server); }
 			});
 		}
 

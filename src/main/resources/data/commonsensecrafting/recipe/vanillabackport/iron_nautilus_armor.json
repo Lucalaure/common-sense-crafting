@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "vanillabackport"
+      ]
+    },
+    {
+      "condition": "commonsensecrafting:config",
+      "key": "vanillabackport.iron_nautilus_armor"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "minecraft:nautilus_shell"
+    }
+  },
+  "pattern": [
+    "X X",
+    "XSX",
+    "X X"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:iron_nautilus_armor"
+  }
+}

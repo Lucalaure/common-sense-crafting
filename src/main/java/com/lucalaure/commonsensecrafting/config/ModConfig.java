@@ -10,6 +10,11 @@ import java.util.TreeMap;
  * Field names are the config keys, so keep them stable.
  */
 public class ModConfig {
+	/** Version of the defaults this file was last saved with; used for one-time default changes. Don't edit. */
+	public int config_version = 0;
+	/** Current {@link #config_version}. 1 = 1.3.0 (apple cost 30 -> 50 levels, Vanilla Backport salvage entries added). */
+	public static final int CONFIG_VERSION = 1;
+
 
 	/** Unlock every loaded recipe in the recipe book when a player joins. */
 	public boolean unlock_all_recipes = false;
@@ -45,7 +50,9 @@ public class ModConfig {
 		/** Golden apple -> enchanted golden apple. */
 		public boolean apple_enabled = true;
 		/** Experience LEVELS per apple. */
-		public int apple_level_cost = 30;
+		public int apple_level_cost = 50;
+		/** The default before 1.3.0; moved to 50 once when an older config is loaded. */
+		public static final int OLD_APPLE_LEVEL_COST = 30;
 		public int apple_lapis_cost = 3;
 		/** Bookshelves needed around the table (0-15). */
 		public int apple_bookshelves = 15;
@@ -152,7 +159,28 @@ public class ModConfig {
 			list.add("minecraft:chainmail_boots, minecraft:iron_nugget, 24");
 			// 1 ingot + half a tripwire hook (a hook recipe makes 2 from 1 ingot).
 			list.add("minecraft:crossbow, minecraft:iron_nugget, 13");
+			list.addAll(VANILLA_BACKPORT_SALVAGE);
 			return list;
+		}
+
+		/**
+		 * Vanilla Backport's metal gear (its items use minecraft: IDs). Skipped quietly when that mod
+		 * isn't installed. Copper gear uses the iron shapes; a spear is 1 ingot; nautilus armour is
+		 * 6 ingots around a nautilus shell (see the vanillabackport recipes).
+		 */
+		public static final List<String> VANILLA_BACKPORT_SALVAGE = vanillaBackportSalvage();
+
+		private static List<String> vanillaBackportSalvage() {
+			List<String> list = new ArrayList<>();
+			String[][] gear = {{"pickaxe", "27"}, {"axe", "27"}, {"shovel", "9"}, {"hoe", "18"}, {"sword", "18"},
+					{"helmet", "45"}, {"chestplate", "72"}, {"leggings", "63"}, {"boots", "36"}, {"horse_armor", "63"}};
+			for (String[] g : gear) list.add("minecraft:copper_" + g[0] + ", minecraft:copper_nugget, " + g[1]);
+			String[][] metals = {{"copper", "copper_nugget"}, {"iron", "iron_nugget"}, {"golden", "gold_nugget"}};
+			for (String[] mt : metals) {
+				list.add("minecraft:" + mt[0] + "_spear, minecraft:" + mt[1] + ", 9");
+				list.add("minecraft:" + mt[0] + "_nautilus_armor, minecraft:" + mt[1] + ", 54");
+			}
+			return List.copyOf(list);
 		}
 
 		private static List<String> defaultExtraBlasting() {

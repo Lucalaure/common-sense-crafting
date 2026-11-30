@@ -36,6 +36,7 @@ Everything lives in `config/commonsensecrafting.json`. It's created on first lau
 | `disabled_generated` | `[]` | Generated recipe IDs to turn off one by one; a trailing `*` matches a prefix |
 | `dynamic.*` | | Generated recipes (Phase 1) |
 | `enchanting.*` | | Enchanting table options (Phase 5) |
+| `config_version` | | Set by the mod; used to apply changed defaults once. Don't edit |
 
 ## 1. Generated recipes
 
@@ -144,7 +145,7 @@ Put one of these in the enchanting table's item slot. Instead of the three encha
 | Item in slot | Option | Default cost | Config keys (`enchanting.`) |
 |---|---|---|---|
 | Glass bottle | **Fill with experience** → bottle o' enchanting | 1 lapis + **11 experience points**. Bookshelves don't matter | `bottle_enabled`, `bottle_xp_cost`, `bottle_lapis_cost`, `bottle_sneak_use_enabled` |
-| Golden apple | **Enchant apple** → enchanted golden apple | 3 lapis + **30 levels**, and needs **15 bookshelves** | `apple_enabled`, `apple_level_cost`, `apple_lapis_cost`, `apple_bookshelves`, `apple_sneak_use_enabled` |
+| Golden apple | **Enchant apple** → enchanted golden apple | 3 lapis + **50 levels**, and needs **15 bookshelves** | `apple_enabled`, `apple_level_cost`, `apple_lapis_cost`, `apple_bookshelves`, `apple_sneak_use_enabled` |
 
 - **One click converts one item.** The item slot only holds one item, as in vanilla.
 - The option is greyed out when you're short on lapis, XP or bookshelves, and its tooltip says what's missing.
@@ -154,6 +155,18 @@ Put one of these in the enchanting table's item slot. Instead of the three encha
 - With EMI or JEI installed, both options appear on an "Enchanting Table" recipe page.
 - **Sneak + right-click shortcut.** Hold a glass bottle or golden apple, sneak and right-click an enchanting table to convert one without opening the table. It costs the same and needs the same bookshelves, but the lapis comes from your inventory. If something is missing, the action bar says what. It also works when another mod replaces the enchanting table screen. Turn it off with `bottle_sneak_use_enabled` / `apple_sneak_use_enabled`.
 
+## 6. Vanilla Backport integration
+
+These only load when [Vanilla Backport](https://modrinth.com/mod/vanillabackport) (Fabric 1.21.1) is installed. Vanilla Backport's items use `minecraft:` IDs, so its new blocks also get the [generated recipes](#1-generated-recipes) automatically.
+
+| Recipe | Ingredients | Config key (`recipes`) |
+|---|---|---|
+| Egg | 1 blue egg, or 1 brown egg (shapeless), so they work in any recipe that needs a plain egg | `vanillabackport.blue_egg_to_egg`, `vanillabackport.brown_egg_to_egg` |
+| Copper horse armour | 7 copper ingots, in the horse armour shape | `vanillabackport.copper_horse_armor` |
+| Copper / iron / golden / diamond nautilus armour | 6 ingots or diamonds around a nautilus shell (`X X` / `XSX` / `X X`) | `vanillabackport.<material>_nautilus_armor` |
+
+**Metal salvage** also covers Vanilla Backport's gear, in place of its flat 1 nugget: copper tools, armour and horse armour, copper, iron and gold spears, and copper, iron and golden nautilus armour. The entries are in `metal_salvage_list` and are skipped quietly when the mod isn't installed. Config files from before 1.3.0 get these entries added once.
+
 ## Compatibility
 
 - **Other mods win clashes.** With `yield_to_other_mods` on (the default), the mod steps aside in each of these cases and logs which recipe was dropped and why:
@@ -162,6 +175,7 @@ Put one of these in the enchanting table's item slot. Instead of the three encha
   - **Same furnace input:** if another recipe already cooks the same item in the same kind of furnace, this mod's recipe is dropped.
 - **Generated recipes** never take a crafting grid or furnace input another recipe already uses.
 - **Cobblemon:** checked against the official Cobblemon Fabric modpack 1.8.4 (77 mods). Out of 2,427 recipes there were no clashes. No other mod in the pack hooks the enchanting table. The other mods that hook recipe loading (Bookshelf, owo-lib, Fabric API) work alongside this one.
+- **Vanilla Backport:** checked with 1.2.2 (Fabric 1.21.1). It backports the lead, lodestone and saddle recipes too, so this mod's copies step aside and Vanilla Backport's are used. Its recipes added from code are included in the clash checks and the generated recipes.
 - **EMI and JEI** both work. When both are installed, EMI shows its own page and skips the JEI one.
 
 ## Building

@@ -79,6 +79,21 @@ public final class ConfigManager {
 					+ "isn't faster than its 9 raw items");
 			cfg.dynamic.raw_metal_blocks_blasting_time = 900;
 		}
+		if (cfg.config_version < 1 && cfg.enchanting.apple_level_cost == ModConfig.Enchanting.OLD_APPLE_LEVEL_COST) {
+			CommonSenseCrafting.LOGGER.info("enchanting.apple_level_cost was the old default 30; using the new default 50. "
+					+ "Set it back to 30 if you want, it won't be changed again");
+			cfg.enchanting.apple_level_cost = 50;
+		}
+		if (cfg.config_version < 1 && cfg.dynamic.metal_salvage_list != null) {
+			java.util.Set<String> listed = new java.util.HashSet<>();
+			for (String line : cfg.dynamic.metal_salvage_list) listed.add(line.split(",")[0].trim());
+			int added = 0;
+			for (String line : ModConfig.Dynamic.VANILLA_BACKPORT_SALVAGE) {
+				if (listed.add(line.split(",")[0].trim())) { cfg.dynamic.metal_salvage_list.add(line); added++; }
+			}
+			if (added > 0) CommonSenseCrafting.LOGGER.info("Added {} Vanilla Backport entries to dynamic.metal_salvage_list", added);
+		}
+		cfg.config_version = ModConfig.CONFIG_VERSION;
 		if (cfg.disabled_generated == null) cfg.disabled_generated = new java.util.ArrayList<>();
 		Map<String, Boolean> merged = new TreeMap<>();
 		DEFAULTS.forEach(merged::put);

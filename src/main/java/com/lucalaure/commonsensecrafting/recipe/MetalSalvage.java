@@ -44,7 +44,12 @@ public final class MetalSalvage {
 			String item = RecipeJson.normalise(p[0].trim()), nugget = RecipeJson.normalise(p[1].trim());
 			int nuggets;
 			try { nuggets = Integer.parseInt(p[2].trim()); } catch (NumberFormatException e) { warn(log, line); continue; }
-			if (nuggets < 1 || !RecipeJson.isItem(item) || !RecipeJson.isItem(nugget)) { warn(log, line); continue; }
+			if (nuggets < 1) { warn(log, line); continue; }
+			if (!RecipeJson.isItem(item) || !RecipeJson.isItem(nugget)) {
+				// The built-in Vanilla Backport lines are expected to be missing without that mod.
+				if (!ModConfig.Dynamic.VANILLA_BACKPORT_SALVAGE.contains(line.trim())) warn(log, line);
+				continue;
+			}
 			int full = Math.max(1, Math.round(nuggets * cfg.metalSalvagePercent() / 100f));
 			out.put(item, new Entry(item, nugget, Math.min(64, full)));
 		}

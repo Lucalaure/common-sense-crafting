@@ -41,6 +41,11 @@ public final class RecipeKeys {
 	private static final String[] USELESS = {CURED_FLESH_SMOKING, CURED_FLESH_CAMPFIRE, CURED_FLESH_TO_LEATHER,
 			DEAD_BUSH_TO_STICKS, DEAD_CORAL_BLOCK_TO_BONE_MEAL, DEAD_CORAL_TO_BONE_MEAL, DEAD_CORAL_FAN_TO_BONE_MEAL};
 
+	// Vanilla Backport integration: only loaded when that mod is installed. Key = "vanillabackport.<name>".
+	public static final String[] VANILLA_BACKPORT = {
+			"blue_egg_to_egg", "brown_egg_to_egg", "copper_horse_armor",
+			"copper_nautilus_armor", "iron_nautilus_armor", "golden_nautilus_armor", "diamond_nautilus_armor"};
+
 	public static String uncraftable(String item) {
 		return "uncraftable." + item;
 	}
@@ -53,5 +58,6 @@ public final class RecipeKeys {
 			ConfigManager.registerDefault(uncraftable(item), !UNCRAFTABLE_OFF_BY_DEFAULT.contains(item));
 		}
 		for (String key : USELESS) ConfigManager.registerDefault(key, true);
+		for (String name : VANILLA_BACKPORT) ConfigManager.registerDefault("vanillabackport." + name, true);
 	}
 }

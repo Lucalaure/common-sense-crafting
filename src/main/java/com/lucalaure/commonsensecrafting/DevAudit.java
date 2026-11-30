@@ -44,4 +44,26 @@ public final class DevAudit {
 			return false;
 		}
 	}
+
+	/**
+	 * Logs this mod's integration recipes and every smelting/blasting recipe that turns gear into
+	 * nuggets, so the Vanilla Backport integration can be checked on a dev server.
+	 */
+	public static void recipeReport(net.minecraft.server.MinecraftServer server) {
+		var access = server.registryAccess();
+		for (var holder : server.getRecipeManager().getRecipes()) {
+			String id = holder.id().toString();
+			var recipe = holder.value();
+			String result = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(recipe.getResultItem(access).getItem()).toString();
+			boolean integration = id.startsWith(CommonSenseCrafting.MOD_ID + ":vanillabackport/");
+			boolean nugget = (recipe.getType() == net.minecraft.world.item.crafting.RecipeType.SMELTING
+					|| recipe.getType() == net.minecraft.world.item.crafting.RecipeType.BLASTING) && result.endsWith("_nugget");
+			if (!integration && !nugget) continue;
+			java.util.List<String> inputs = new java.util.ArrayList<>();
+			for (var ing : recipe.getIngredients()) {
+				for (var stack : ing.getItems()) inputs.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath());
+			}
+			CommonSenseCrafting.LOGGER.info("[audit:recipes] {} -> {} from {}", id, result, inputs);
+		}
+	}
 }

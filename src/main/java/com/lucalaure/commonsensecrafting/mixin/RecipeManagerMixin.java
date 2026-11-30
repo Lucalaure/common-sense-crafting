@@ -2,27 +2,37 @@ package com.lucalaure.commonsensecrafting.mixin;
 
 import com.lucalaure.commonsensecrafting.recipe.DynamicRecipes;
 import com.google.gson.JsonElement;
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.crafting.RecipeManager;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Map;
 
 /**
  * Runs before vanilla parses the recipe JSON. By this point Fabric resource
  * conditions have already removed disabled recipes, so the scan only sees
- * recipes that will actually load. Vanilla then parses a new map that also
+ * recipes that will actually load. Vanilla then parses the map, which now also
  * holds the generated recipes, so they go through the normal codec checks.
+ *
+ * <p>Injected at HEAD with a late priority (and the map edited in place) so that
+ * mods which add recipes from code at HEAD, such as Vanilla Backport's Platform
+ * library, have already done so and their recipes are part of the scan.
  */
-@Mixin(RecipeManager.class)
+@Mixin(value = RecipeManager.class, priority = 2000)
 public abstract class RecipeManagerMixin {
-	@WrapMethod(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V")
+	@Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
+			at = @At("HEAD"))
 	private void commonsensecrafting$addGenerated(Map<ResourceLocation, JsonElement> recipes, ResourceManager resourceManager,
-			ProfilerFiller profiler, Operation<Void> original) {
-		original.call(DynamicRecipes.generate(recipes, resourceManager), resourceManager, profiler);
+			ProfilerFiller profiler, CallbackInfo ci) {
+		Map<ResourceLocation, JsonElement> result = DynamicRecipes.generate(recipes, resourceManager);
+		if (result == recipes) return;
+		Map<ResourceLocation, JsonElement> copy = new java.util.LinkedHashMap<>(result);
+		recipes.clear();
+		recipes.putAll(copy);
 	}
 }
